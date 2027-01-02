@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Shantell Sans", "Comic Sans MS", cursive;
+
+  --color-paper: #f7f7f3;
+  --color-card: #ffffff;
+  --color-ink: #17181c;
+  --color-soft: #575a63;
+  --color-rule: #dbdcd4;
+  --color-pen: #2a3cf0; /* ballpoint */
+  --color-hi: #d2ff3a; /* highlighter */
+  --color-tomato: #d8380f;
+  --color-pink: #ffc9e0;
+  --color-lamp: #ffe07a;
+
+  --animate-marquee: marquee var(--marquee-duration, 48s) linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* page container */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 3rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    background: var(--color-paper);
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* on big monitors scale the whole layout up so it fills the screen
+     instead of sitting in a narrow column with empty sides */
+  @media (min-width: 96rem) {
+    html {
+      font-size: clamp(16px, 1.04vw, 24px);
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-hi);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-pen);
+    outline-offset: 3px;
+  }
+  .on-pen :focus-visible {
+    outline-color: var(--color-hi);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+/*
+ * Highlighter swipe. The shape is a slightly crooked marker stroke, stretched
+ * behind each line of text. Width is animated from 0 to 100%.
+ */
+.mark,
+.mark-hover {
+  color: inherit;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M3 12C70 8 160 11 298 7L295 34C215 38 110 33 1 37Z' fill='%23d2ff3a'/%3E%3C/svg%3E");
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.12em;
+  margin-inline: -0.12em;
+}
+.mark-white {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M3 12C70 8 160 11 298 7L295 34C215 38 110 33 1 37Z' fill='%23fff'/%3E%3C/svg%3E");
+}
+.mark-hover {
+  background-size: 0% 100%;
+  transition: background-size 0.35s ease-out;
+}
+.group:hover .mark-hover {
+  background-size: 100% 100%;
+}
+
+/* three dots while an answer is "being typed" */
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+.typing-dot {
+  animation: typing 0.9s ease-in-out infinite;
+}
+
+/* the resize slider under the website demo */
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  cursor: ew-resize;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--color-hi);
+  border: 2px solid var(--color-ink);
+}
+.slider::-moz-range-thumb {
+  width: 2.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--color-hi);
+  border: 2px solid var(--color-ink);
+  box-sizing: border-box;
+}
